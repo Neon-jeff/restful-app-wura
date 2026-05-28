@@ -5,7 +5,7 @@ import { FoodCard } from './cards'
 
 export const FoodList = ({selectedCategory}: {selectedCategory: string}) => {
   const [meals, setMeals] = useState<Meal[]>([])
-  const [loading, setLoading] = useState(true)
+  const [_, setLoading] = useState(true)
   useEffect(() => {
     if(!selectedCategory) return
     fetchMealsByCategory(selectedCategory).then((data) => {

@@ -8,7 +8,6 @@ interface ICategoryCardProps {
 const CategoryPill = ({
   imageUrl,
   name,
-  id,
   onClick,
   selected,
 }: ICategoryCardProps) => {

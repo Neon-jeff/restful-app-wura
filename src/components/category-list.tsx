@@ -12,7 +12,7 @@ export const CategoryList = ({
   setCategory,
 }: ICategoryListProps) => {
   const [categories, setCategories] = useState<Category[]>([])
-  const [loading, setLoading] = useState<boolean>(true)
+  const [_, setLoading] = useState<boolean>(true)
   const [showList, setShowList] = useState<boolean>(false)
   useEffect(() => {
     fetchAllCategories().then((data) => {
