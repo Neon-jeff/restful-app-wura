@@ -1,6 +1,7 @@
 import { fetchAllCategories } from '#/services/category.service'
 import { useEffect, useState } from 'react'
 import CategoryPill from './cards/category-card'
+import { useCustomFetch } from '#/hooks/use-fetch'
 
 interface ICategoryListProps {
   selectedCategory: string
@@ -11,21 +12,20 @@ export const CategoryList = ({
   selectedCategory,
   setCategory,
 }: ICategoryListProps) => {
-  const [categories, setCategories] = useState<Category[]>([])
-  const [_, setLoading] = useState<boolean>(true)
-  const [showList, setShowList] = useState<boolean>(false)
+  const [showList, setShowList] = useState(false)
+  const { data: categories,loading } = useCustomFetch(fetchAllCategories)
   useEffect(() => {
-    fetchAllCategories().then((data) => {
-      setCategories(data?.categories || [])
-      setCategory(data?.categories[0].strCategory || '')
-      setLoading(false)
-    })
-  }, [])
-  const selectedCategoryPill = categories.find(
+    if (categories?.categories?.length) {
+      setCategory(categories.categories[0].strCategory)
+    }
+  }, [categories])
+  const selectedCategoryPill = categories?.categories?.find(
     (cat) => cat.strCategory === selectedCategory,
   )
+  console.log('Selected category pill:', selectedCategoryPill)
   return (
     <div className="flex gap-5 flex-wrap relative">
+        {loading && <p>Loading categories...</p>}
       {/* show selected category */}
       {selectedCategoryPill && (
         <CategoryPill
@@ -36,8 +36,8 @@ export const CategoryList = ({
           selected={false}
         />
       )}
-      {
-        showList &&<div className={`fixed bg-black/50 inset-0 flex items-center `}>
+      {showList && (
+        <div className={`fixed bg-black/50 inset-0 flex items-center `}>
           <div
             className={`mx-auto bg-white/95 flex flex-col p-4 rounded-2xl transition-all delay-100 duration-200 ease-in z-10 ${showList ? 'opacity-100 visible lg:w-1/3 space-y-3' : 'opacity-0 invisible'}`}
           >
@@ -48,7 +48,7 @@ export const CategoryList = ({
               Close
             </button>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-3 ">
-              {categories.map((category) => (
+              {categories?.categories?.map((category) => (
                 <CategoryPill
                   key={category.idCategory}
                   imageUrl={category.strCategoryThumb}
@@ -64,7 +64,7 @@ export const CategoryList = ({
             </div>
           </div>
         </div>
-      }
+      )}
     </div>
   )
 }
